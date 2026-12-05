@@ -1,0 +1,10 @@
+/* La imagen de fondo ocupa el máximo espacio posible sin deformarse y permanece fija al hacer scroll. */
+body {
+    min-height: 100vh;
+    background-color: var(--color-background-dark);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    transition: background-image 1.5s ease;
+}
