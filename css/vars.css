@@ -1,45 +1,8 @@
 :root {
-    /* Color de fondo y tarjeta de recursos */
-    --color-background: #ECF0F1;
-    --color-background-dark: #1F283B;
-
-    /* Color que se distingue suavemente del fondo (menú y formulario) */
-    --color-surface: #FFFFFF;
-    --color-surface-dark: #1B2B4D;
-
-    /* Color principal del texto */
-    --color-main-text: #2C3E50;
-    --color-main-text-dark: #FFFFFF;
-
-    /* Color secundario azul (hover, subtítulos, bordes, texto destacado) */
-    --color-blue: #1D6FA5;
-    --color-blue-dark: #75C8F5;
-
-    /* Color contraste con el azul */
-    --color-blue-contrast: #FFFFFF;
-    --color-blue-contrast-dark: #1F283B;
-
-    /* Color rojo de acento (corazón, hover de recursos) */
-    --color-accent: #B42318;
-    --color-accent-dark: #FF817A;
-
-    /* Color primario para ambos modos (footer, hover en formulario, icono del menú, bordes) */
-    --color-primary: #2C3E50;
-
-    /* Color del texto sobre el color principal */
-    --color-primary-text: #FFFFFF;
-
-    /* Colores para el código */
-    --color-code-background: #000000;
-    --color-code-text: #FFFFFF;
-
-    /* Colores para la polaroid */
-    --color-polaroid-background: #FFFFFF;
-    --color-polaroid-text: #2C3E50;
-
-    /* Color del foco */
-    --color-focus: #1D6FA5;
-    --color-focus-dark: #75C8F5;
+    
+    /* Color del fondo */
+    --background-color: rgba(1, 1, 1, 0.4);
+    --background-color-text: white;
 
     /* Tamaño de las fuentes */
     --font-size-xs: 0.5rem;
@@ -47,8 +10,9 @@
     --font-size-m: 1rem;
     --font-size-l: 1.25rem;
     --font-size-xl: 1.5rem;
-    --font-size-xxl: 1.75rem;
-    --font-size-xxxl: 2rem;
+    --font-size-2xl: 1.75rem;
+    --font-size-3xl: 2rem;
+    --font-size-4xl: 3rem;
 
     /* Grosor de la fuente */
     --font-weight-light: 300;
@@ -65,10 +29,6 @@
     --spacing-xl: 1.5rem;
     --spacing-xxl: 1.75rem;
     --spacing-xxxl: 2rem;
-
-    /* Altura de las cabeceras */
-    --header-height: 50px;
-    --cheatsheet-header-height: 50px;
 
     /* Border-radius */
     --border-radius: 8px;

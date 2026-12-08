@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
 /* La imagen de fondo ocupa el máximo espacio posible sin deformarse y permanece fija al hacer scroll. */
 body {
     min-height: 100vh;
@@ -7,4 +9,31 @@ body {
     background-repeat: no-repeat;
     background-attachment: fixed;
     transition: background-image 1.5s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.clock-section {
+    background-color: var(--background-color);
+    color: var(--background-color-text);
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--border-radius);
+    padding: var(--spacing-xl) var(--spacing-xxxl);
+}
+
+.digitalClock {
+    font-size: var(--font-size-4xl);
+}
+
+.date {
+    font-size: var(--font-size-xl);
+}
+
+.datePhrase {
+    font-size: var(--font-size-s);
+    text-align: center;
+    padding-top: var(--spacing-l);
 }
