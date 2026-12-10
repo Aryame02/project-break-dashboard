@@ -1,8 +1,11 @@
+//Función para obtener los minutos dada una hora concreta con el formato "15:24"
 const timeToMinutes = (time) => {
     const [h, m] = time.split(":");
     return Number(h) * 60 + Number(m);
 }
 
+//Método para obtener la frase según la hora
+//Se usa el método timeToMinutes en el switch para que sea fácil entender las horas, con minutos sería más complicado
 const getPhrase = (time) => {
     const currentTime = timeToMinutes(time);
     let message = "";
@@ -35,6 +38,7 @@ const getPhrase = (time) => {
     return message;
 }
 
+//Método para renderizar el reloj
 const renderClock = () => {
     const digitalClockDiv = document.querySelector("#digitalClock");
     const dateDiv = document.querySelector("#date");
@@ -43,6 +47,7 @@ const renderClock = () => {
         return;
     }
 
+    //Extraemos los datos de fecha y hora y le damos formato
     const clock = new Date();
     const [day, month, year, hours, minutes, seconds] = [
         String(clock.getDate()).padStart(2, "0"),
@@ -56,11 +61,13 @@ const renderClock = () => {
     const time = `${hours}:${minutes}:${seconds}`;
     const date = `${day}/${month}/${year}`;
 
+    //Rellenamos los elementos con la hora, la fecha y la frase
     digitalClockDiv.textContent = time;
     dateDiv.textContent = date;
     datePhraseDiv.textContent= getPhrase(`${hours}:${minutes}`);
 }
 
+//Método para llamar al renderizado y establecer el intervalo por segundo
 const showClock = () => {
     renderClock();
 

@@ -1,8 +1,11 @@
 :root {
     
     /* Color del fondo */
-    --background-color: rgba(1, 1, 1, 0.4);
+    --background-color: rgba(1, 1, 1, 0.6);
     --background-color-text: white;
+
+    /* Color de la scrollbar */
+    --scrollbar-color: #808080;
 
     /* Tamaño de las fuentes */
     --font-size-xs: 0.5rem;

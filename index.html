@@ -6,6 +6,8 @@
         <link rel="stylesheet" href="./css/reset.css" />
         <link rel="stylesheet" href="./css/vars.css" />
         <link rel="stylesheet" href="./css/styles.css" />
+        <link rel="stylesheet" href="./css/clock.css" />
+        <link rel="stylesheet" href="./css/weather.css" />
         <meta
             name="description"
             content="Dashboard con reloj, el tiempo, generador de contraseñas seguras y webs favoritas."
@@ -19,10 +21,14 @@
         <script type="module" src="./js/main.js"></script>
     </head>
     <body>
+        <div class="background-opacity"></div>
         <section class="clock-section">
             <div id="digitalClock" class="digitalClock"></div>
             <div id="date" class="date"></div>
             <div id="datePhrase" class="datePhrase"></div>
+        </section>
+        <section>
+            <div id="weatherWidget" class="weather-widget"></div>
         </section>
     </body>
 </html>

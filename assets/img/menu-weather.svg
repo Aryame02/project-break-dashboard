@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="240" height="240" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 11.59 9.05 A 4.0 4.0 0 1 1 17.76 11.50" />
+  <line x1="10.91" y1="4.99" x2="9.93" y2="4.30" />
+  <line x1="14.05" y1="2.79" x2="13.74" y2="1.63" />
+  <line x1="17.87" y1="3.12" x2="18.37" y2="2.04" />
+  <line x1="20.58" y1="5.83" x2="21.66" y2="5.33" />
+  <line x1="21.01" y1="9.17" x2="22.20" y2="9.38" />
+  <path d="M 7.0 21 A 4.5 4.5 0 1 1 8.32 12.20 A 5.2 5.2 0 0 1 18.37 13.40 A 3.8 3.8 0 1 1 18.2 21 Z" />
+</svg>

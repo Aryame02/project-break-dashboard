@@ -1,0 +1,26 @@
+.clock-section {
+    background-color: var(--background-color);
+    color: var(--background-color-text);
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--border-radius);
+    padding: var(--spacing-xl) var(--spacing-xxxl);
+    margin: var(--spacing-m);
+}
+
+.digitalClock {
+    font-size: var(--font-size-4xl);
+}
+
+.date {
+    font-size: var(--font-size-xl);
+}
+
+.datePhrase {
+    font-size: var(--font-size-s);
+    text-align: center;
+    padding-top: var(--spacing-l);
+}

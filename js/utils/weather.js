@@ -1,0 +1,245 @@
+const WEATHER_API = "https://api.weatherapi.com/v1/current.json";
+const FORECAST_WEATHER_API = "https://api.weatherapi.com/v1/forecast.json";
+const WEATHER_API_KEY = "1212eef5a62b4fc5afc221746260212";
+const COMMONS_WIKIMEDIA_API = "https://commons.wikimedia.org/w/api.php";
+
+const obtenerUbicacion = () => {
+    return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) {
+            reject(new Error("Geolocalización no soportada por tu navegador"));
+            return;
+        }
+        const locationOptions = {
+            enableHighAccuracy: true,
+            timeout: 5000,
+            maximumAge: 0
+        }
+        //Si todo va bien se devolverá la localización, si falla, se gestionará el error
+        navigator.geolocation.getCurrentPosition(
+            (position) => {resolve(position)},
+            (error) => {
+                let errorMessage = error.message;
+                switch(error.code) {
+                    case error.PERMISSION_DENIED:
+                        errorMessage  = "permiso denegado";
+                        break;
+                    case error.POSITION_UNAVAILABLE:
+                        errorMessage = "posición no disponible";
+                        break;
+                    case error.TIMEOUT:
+                        errorMessage = "se ha agotado el tiempo de espera";
+                        break;
+                }
+                console.log(`Error al obtener la ubicación: ${errorMessage}`)
+                //Si falla, en lugar de lanzar un error se devolverán unas coordenadas por defecto, las de La Línea de la Concepción
+                const position = {
+                    coords: {
+                        latitude: 36.1683,
+                        longitude:-5.3495
+                    }
+                }
+                resolve(position);
+            },
+            locationOptions);
+    });
+}
+
+//Función para obtener una imagen dependiendo de la localización
+const getImage = async (lat, long) => {
+    try {        
+        const params = new URLSearchParams({
+            //Tipo consulta
+            action: "query",
+            //Modo de búsqueda por proximidad geográfica
+            generator: "geosearch",
+            //Coordenadas para la búsqueda(latitud y longitud)
+            ggscoord: `${lat}|${long}`,
+            //Radio de búsqueda en metros, partiendo de las coordenadas
+            ggsradius: 10000,
+            //En MediaWiki, 6 asegura devolver archivos de imagen/multimedia
+            ggsnamespace: 6,
+            //Cantidad máxima de resultados de búsqueda
+            ggslimit: 25,
+            //Obtener metadatos de imágenes (url, tamaño, autor...)
+            prop: "imageinfo",
+            //Datos necesarios, en nuestro caso url de la imagen y tamaño
+            iiprop: "url|size",
+            //Anchura a la que WikiMedia redimensionará la imagen manteniendo la proporción (píxeles)
+            iiurlwidth: 1600,
+            //Formato de la respuesta
+            format: "json",
+            //Evitar problemas de CORS
+            origin: "*"
+        });
+        const response = await fetch(`${COMMONS_WIKIMEDIA_API}?${params}`);
+        const data = await response.json();
+        const pages = data?.query?.pages;
+        let img = {
+            url: "./assets/img/earth.jpg",
+            title: "Imagen del planeta Tierra"
+        };
+
+        //Buscamos imágenes apaisadas o cuadradas, si no encuentra una, usamos una por defecto
+        for (const index in pages) {
+            if (pages[index].imageinfo[0].width >= pages[index].imageinfo[0].height) {
+                img.url = pages[index].imageinfo[0].url;
+                img.title = pages[index].title
+                break;
+            }
+        }
+        return img;
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+//Función para renderizar la previsión por horas
+const renderForecast = (forecast) => {
+    try {
+        //Se crea un "div" para guardar en él los 2 días
+        const forecastCards = document.createElement("div");
+        forecastCards.className = "weather-forecast-days";
+        
+        //Se recorrerán los 2 días pedidos y por cada uno se harán varias cosas
+        for (const index in forecast) {
+            //Creamos un "div" para el día que estamos recorriendo
+            const forecastDay = document.createElement("div");
+            forecastDay.className = "forecast-day-section";
+            
+            //Creamos la fecha, nos llega año-mes-día, le daremos la vuelta
+            const date = document.createElement("p");
+            date.textContent = forecast[index].date.split("-").reverse().join("/");
+
+            //Creamos un "div" para adjuntarle todas las horas y su información que recorreremos en el siguiente bucle
+            const dayHours = document.createElement("div");
+            dayHours.className = "forecast-day"
+            
+            forecast[index].hour.map((hour) => {
+                //Creamos la tarjeta
+                const weatherCard = document.createElement("div");
+                weatherCard.className = "forecast-card";
+
+                //Creamos la hora
+                const weatherHour = document.createElement("h2");
+                weatherHour.textContent = hour.time.split(" ")[1];
+
+                //Creamos el icono del tiempo 
+                const weatherIcon = document.createElement("img");
+                weatherIcon.src = hour.condition.icon;
+                weatherIcon.alt = hour.condition.text;
+
+                //Creamos la temperatura
+                const weatherTemp = document.createElement("p");
+                weatherTemp.textContent= `${hour.temp_c}°C`;
+
+                //Añadimos a la tarjeta: hora, icono y temperatura
+                weatherCard.appendChild(weatherHour);
+                weatherCard.appendChild(weatherIcon);
+                weatherCard.appendChild(weatherTemp);
+
+                //Añadimos la nueva tarjeta a la que creamos para guardar las horas
+                dayHours.appendChild(weatherCard);
+            });
+
+            //Añadimos al "div" que creamos para guardar cada día: la fecha y el "div" con las cards de las horas
+            forecastDay.appendChild(date);
+            forecastDay.appendChild(dayHours);
+            
+            //Añadimos el día al "div" creado para almacenar los días 
+            forecastCards.appendChild(forecastDay);
+        };
+
+        return forecastCards;
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+const renderWeather = (current, location, forecast, img) => {
+    //Hay que crear una estructura compleja que se haría muy larga con createElement
+    //Por seguridad al usar una API y por la complejidad de la estructura, se crearán elementos pero luego se usará el textContent
+    const weatherWidget = document.querySelector("#weatherWidget");
+    weatherWidget.innerHTML = `
+        <div class="weather-container">
+            <div class="current-info" data-currentInfo>
+                <div class="weather-information">
+                    <div class="weather-location">
+                        <h2 data-weatherLocation></h2>
+                        <p data-weatherInfo></p>
+                    </div>
+                    <div class="current-weather">
+                        <img data-weatherIcon>
+                        <div class="weather-temp">
+                            <p data-weatherTemp></p>
+                            <img src="./assets/img/temp.svg">
+                        </div>
+                        <div class="current-weather-info">
+                            <div class="weather-precipitation">
+                                <p data-weatherPrecipitation></p>
+                                <img src="./assets/img/precipitations.svg">
+                            </div>
+                            <div class="weather-humidity">
+                                <p data-weatherHumidity></p>
+                                <img src="./assets/img/humidity.svg">
+                            </div>
+                            <div class="weather-wind">
+                                <p data-weatherWind></p>
+                                <img src="./assets/img/wind.svg">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="weather-forecast" data-weatherCards></div>
+        </div>
+    `;
+    
+    //Rellenamos los datos necesarios de la plantilla anterior
+    weatherWidget.querySelector("[data-currentInfo]").style.backgroundImage = `url(${img.url})`;
+    weatherWidget.querySelector("[data-weatherLocation]").textContent = `${location.name} | ${location.region ? location.region + " |" : ""} ${location.country}`;
+    weatherWidget.querySelector("[data-weatherInfo]").textContent = `${current.condition.text}`;
+    weatherWidget.querySelector("[data-weatherIcon]").src = current.condition.icon;
+    weatherWidget.querySelector("[data-weatherTemp]").textContent = `${current.temp_c}`;
+    weatherWidget.querySelector("[data-weatherPrecipitation]").textContent = `${forecast.forecastday[0].day.daily_chance_of_rain} %`;
+    weatherWidget.querySelector("[data-weatherHumidity]").textContent = `${current.humidity} %`;
+    weatherWidget.querySelector("[data-weatherWind]").textContent = `${current.wind_kph} Km/h`;
+    weatherWidget.querySelector("[data-weatherCards]").appendChild(renderForecast(forecast.forecastday));
+
+    return weatherWidget;
+}
+
+//Función que pintará el tiempo
+const getWeather = async () => {    
+    const weatherWidget = document.querySelector("#weatherWidget");
+    if (!weatherWidget) {
+        return;
+    }
+    try {
+        //Obtenemos la ubicación y llamamos a la api con forecast (que incluye los datos actuales también), se pedirán 2 días
+        const ubicacion = await obtenerUbicacion();
+        const { latitude, longitude } = ubicacion.coords;
+        const params = new URLSearchParams({
+            key: WEATHER_API_KEY,
+            q: `${latitude},${longitude}`,
+            days: 2,
+            lang: "es"
+        });
+        const response = await fetch(`${FORECAST_WEATHER_API}?${params}`);
+        if (!response.ok) {
+            const errorMessage = response.statusText ? response.statusText : "no se ha podido obtener los datos de la API";
+            throw new Error(`Error ${response.status}: ${errorMessage}`);
+        }
+        const data = await response.json();
+        const { current, location, forecast } = data;
+
+        //Obtenemos la imagen del sitio dependiendo de las cordenadas
+        const img = await getImage(latitude, longitude);
+
+        //Renderizamos todo lo necesario para pintar el tiempo
+        weatherWidget.appendChild(renderWeather(current, location, forecast, img));
+    } catch (error) {
+        //showMessage(error.message, "ERROR");
+    }
+}
+
+export { getWeather };
