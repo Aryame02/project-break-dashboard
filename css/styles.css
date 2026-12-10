@@ -31,3 +31,13 @@ body {
     /* Ignorar clicks al ser capa decorativa */
     pointer-events: none;
 }
+
+.hidden {
+    display: none !important;
+}
+
+section {
+    margin: var(--spacing-m);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}

@@ -1,9 +1,25 @@
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.weather-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-xl);
+    background-color: var(--background-color);
+}
+
+.spinner {
+    animation: spin 1.5s linear infinite;
+    height: 50px;
+    width: auto;
+}
+
 .weather-widget {
-    border-radius: var(--border-radius);
     color: var(--background-color-text);
-    margin: var(--spacing-m);
     max-width: 600px;
-    overflow: hidden;
 }
 
 .weather-container {
@@ -90,9 +106,21 @@
     border-left: 5px solid var(--background-color);
 }
 
-.forecast-day-section > p {
-    padding: var(--spacing-xs);
+.day-title {
+    padding: var(--spacing-xs) var(--spacing-s);
     background-color: var(--background-color);
+}
+
+.day-title p {
+    font-weight: var(--font-weight-bold);
+}
+
+/* Día, amanecer y atardecer: sticky */
+.day-title p,
+.sunrise-sunset {
+    position: sticky;
+    left: var(--spacing-s);
+    width: fit-content;
 }
 
 .weather-forecast-days {
@@ -122,6 +150,11 @@
     justify-content: center;
     background-color: var(--background-color);
     border-radius: var(--border-radius);
+}
+
+.forecast-card h2 {
+    padding-left: var(--spacing-s);
+    font-weight: var(--font-weight-bold);
 }
 
 .forecast-card img {
@@ -154,4 +187,46 @@
 .weather-row img {
     height: 20px;
     width: auto;
+}
+
+.sunrise-sunset {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xl);
+    padding-top: var(--spacing-xs);
+}
+
+.sunrise-sunset > div {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: var(--font-size-s);
+}
+
+.sunrise-sunset img {
+    height: 25px;
+    width: auto;
+}
+
+.weather-error {
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    height: 300px;
+    display: flex;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    overflow: hidden;
+    background-image: url(../assets/img/earth.jpg);
+    display: flex;
+    align-items: flex-end;
+}
+
+.weather-error p {
+    color: var(--background-color-text);
+    background-color: var(--background-color);
+    width: 100%;
+    height: fit-content;
+    padding: var(--spacing-l);
+    font-size: var(--font-size-s);
+    text-align: center;
 }

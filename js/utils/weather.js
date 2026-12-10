@@ -4,6 +4,10 @@ const FORECAST_WEATHER_API = "https://api.weatherapi.com/v1/forecast.json";
 const WEATHER_API_KEY = "1212eef5a62b4fc5afc221746260212";
 const COMMONS_WIKIMEDIA_API = "https://commons.wikimedia.org/w/api.php";
 
+const spinner = document.querySelector("#weatherSpinner");
+const weatherWidget = document.querySelector("#weatherWidget");
+const errorDiv = document.querySelector("#weatherError");
+
 const obtenerUbicacion = () => {
     return new Promise((resolve, reject) => {
         if (!navigator.geolocation) {
@@ -92,6 +96,35 @@ const getImage = async (lat, long) => {
     } catch (error) {
         console.log(error);
     }
+}
+
+//Función para renderizar el amanecer y atardecer
+const sunriseSunset = (sunrise, sunset) => {
+    const sun = document.createElement("div");
+    sun.className = "sunrise-sunset";
+
+    const sunriseDiv = document.createElement("div");
+    const sunriseIcon = document.createElement("img");
+    sunriseIcon.src = "./assets/img/sunrise.svg";
+    const sunriseText = document.createElement("p");
+    sunriseText.textContent = sunrise;
+
+    sunriseDiv.appendChild(sunriseIcon);
+    sunriseDiv.appendChild(sunriseText);
+
+    const sunsetDIV = document.createElement("div");
+    const sunsetIcon = document.createElement("img");
+    sunsetIcon.src = "./assets/img/sunset.svg";
+    const sunsetText = document.createElement("p");
+    sunsetText.textContent = sunset;
+
+    sunsetDIV.appendChild(sunsetIcon);
+    sunsetDIV.appendChild(sunsetText);
+
+    sun.appendChild(sunriseDiv);
+    sun.appendChild(sunsetDIV);
+
+    return sun;
 }
 
 //Función para la creación de los datos extra por horas
@@ -194,6 +227,8 @@ const renderForecast = (forecast) => {
                 //Creamos la tarjeta
                 const weatherCard = document.createElement("div");
                 weatherCard.className = "forecast-card";
+                //ID formato daydía-hora
+                weatherCard.id = `day${date.textContent.split("/")[0]}-${hour.time.split(" ")[1].split(":")[0]}`;
 
                 //Creamos la hora
                 const weatherHour = document.createElement("h2");
@@ -215,8 +250,14 @@ const renderForecast = (forecast) => {
                 dayHours.appendChild(weatherCard);
             });
 
-            //Añadimos al "div" que creamos para guardar cada día: la fecha y el "div" con las cards de las horas
-            forecastDay.appendChild(date);
+            //Creamos la cabecera (que será sticky) con el día, el amanecer y el atardecer
+            const title = document.createElement("div");
+            title.className = "day-title";
+            title.appendChild(date);
+            title.appendChild(sunriseSunset(forecast[index].astro.sunrise, forecast[index].astro.sunset));
+            
+            //Añadimos al "div" que creamos para guardar cada día: el "título" y las cards por horas
+            forecastDay.appendChild(title);
             forecastDay.appendChild(dayHours);
             
             //Añadimos el día al "div" creado para almacenar los días 
@@ -232,7 +273,6 @@ const renderForecast = (forecast) => {
 const renderWeather = (current, location, forecast, img) => {
     //Hay que crear una estructura compleja que se haría muy larga con createElement
     //Por seguridad al usar una API y por la complejidad de la estructura, se crearán elementos pero luego se usará el textContent
-    const weatherWidget = document.querySelector("#weatherWidget");
     weatherWidget.innerHTML = `
         <div class="weather-container">
             <div class="current-info" data-currentInfo>
@@ -284,11 +324,16 @@ const renderWeather = (current, location, forecast, img) => {
 
 //Función que pintará el tiempo
 const getWeather = async () => {    
-    const weatherWidget = document.querySelector("#weatherWidget");
     if (!weatherWidget) {
         return;
     }
+
     try {
+        //Activamos el Spinner y ocultamos el widget
+        spinner?.classList.remove("hidden");
+        weatherWidget?.classList.add("hidden");
+        errorDiv?.classList.add("hidden");
+
         //Obtenemos la ubicación y llamamos a la api con forecast (que incluye los datos actuales también), se pedirán 2 días
         const ubicacion = await obtenerUbicacion();
         const { latitude, longitude } = ubicacion.coords;
@@ -310,9 +355,26 @@ const getWeather = async () => {
         const img = await getImage(latitude, longitude);
 
         //Renderizamos todo lo necesario para pintar el tiempo
-        weatherWidget.appendChild(renderWeather(current, location, forecast, img));
+        renderWeather(current, location, forecast, img);
+
+        //Mostramos el widget
+        weatherWidget?.classList.remove("hidden");
+
+        //Hacemos scroll a la hora actual
+        const hour = new Date().getHours();
+        const day = new Date().getDate();
+        const hourDiv = document.querySelector(`#day${String(day).padStart(2, "0")}-${String(hour).padStart(2, "0")}`);
+        hourDiv.scrollIntoView({
+            behavior: "smooth", //Animación suave para llegar al elemento
+            block: "nearest", //Evitamos el scroll vertical a la hora de llegar al elemento
+            inline: "start" //El elemento se pondrá el primero
+        });
     } catch (error) {
-        //showMessage(error.message, "ERROR");
+        console.log(error);
+        errorDiv?.classList.remove("hidden");
+    } finally {
+        //Desactivamos el Spinner
+        spinner?.classList.add("hidden");
     }
 }
 

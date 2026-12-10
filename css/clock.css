@@ -6,9 +6,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    border-radius: var(--border-radius);
     padding: var(--spacing-xl) var(--spacing-xxxl);
-    margin: var(--spacing-m);
 }
 
 .digitalClock {

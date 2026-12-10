@@ -3,7 +3,7 @@ const dragg = (element) => {
     let isDragging = false; //Está el cursor/puntero presionado?
     let startX = 0; //Para guardar la posición inicial horizontal
     let startScrollLeft = 0; //Guardar cuánto estaba desplazado
-    const speed = 1.5; //Velocidad de desplazamiento con respecto al cursor/puntero
+    const speed = 1; //Velocidad de desplazamiento con respecto al cursor/puntero
 
     element.addEventListener("pointerdown", (event) => {
         //Se permite el botón izquierdo y otros tipos de puntero (ejemplo: táctil)
