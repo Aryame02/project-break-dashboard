@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="240" height="240" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Flecha hacia abajo (atardecer) -->
+  <line x1="12" y1="2.5" x2="12" y2="9" />
+  <polyline points="8.8 5.8 12 9 15.2 5.8" />
+  <!-- Todos los rayos del sol (incluido el central superior) -->
+  <line x1="6.17" y1="17.38" x2="4.76" y2="16.87" />
+  <line x1="8.44" y1="14.42" x2="7.58" y2="13.19" />
+  <line x1="12.00" y1="13.30" x2="12.00" y2="11.80" />
+  <line x1="15.56" y1="14.42" x2="16.42" y2="13.19" />
+  <line x1="17.83" y1="17.38" x2="19.24" y2="16.87" />
+  <!-- Semicírculo del sol -->
+  <path d="M16.5 19.5a4.5 4.5 0 0 0-9 0" />
+  <!-- Línea del horizonte y base -->
+  <line x1="2" y1="19.5" x2="22" y2="19.5" />
+  <line x1="6" y1="22.5" x2="18" y2="22.5" />
+</svg>

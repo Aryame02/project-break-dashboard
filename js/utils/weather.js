@@ -1,4 +1,5 @@
-const WEATHER_API = "https://api.weatherapi.com/v1/current.json";
+import { dragg } from './dragg.js';
+
 const FORECAST_WEATHER_API = "https://api.weatherapi.com/v1/forecast.json";
 const WEATHER_API_KEY = "1212eef5a62b4fc5afc221746260212";
 const COMMONS_WIKIMEDIA_API = "https://commons.wikimedia.org/w/api.php";
@@ -93,6 +94,81 @@ const getImage = async (lat, long) => {
     }
 }
 
+//Función para la creación de los datos extra por horas
+const weatherExtraData = (element, hour) => {
+    const extraData = document.createElement("table");
+    extraData.className = "weather-extra-data";
+    extraData.innerHTML = `
+        <tbody>
+            <tr class="weather-row">
+                <td>
+                    <p data-dayTemp></p>
+                    <img src="./assets/img/temp.svg">
+                </td>
+                <td>
+                    <p data-dayFeelsLike></p>
+                    <img src="./assets/img/feels-like.svg">
+                </td>
+            </tr>
+            <tr class="weather-row">
+                <td>
+                    <p data-dayPrecipitations></p>
+                    <img src="./assets/img/precipitations.svg">
+                </td>
+                <td>
+                    <p data-dayPrecipitationsMM></p>
+                    <img src="./assets/img/precipitations-mm.svg">
+                </td>
+            </tr>
+            <tr class="weather-row">
+                <td>
+                    <p data-daySnow></p>
+                    <img src="./assets/img/snow.svg">
+                </td>
+                <td>
+                    <p data-daySnowCM></p>
+                    <img src="./assets/img/snow-cm.svg">
+                </td>
+            </tr>
+            <tr class="weather-row">
+                <td>
+                    <p data-dayWind></p>
+                    <img src="./assets/img/wind.svg">
+                </td>
+                <td>
+                    <p data-dayHumidity></p>
+                    <img src="./assets/img/humidity.svg">
+                </td>
+            </tr>
+            <tr class="weather-row">
+                <td>
+                    <p data-dayUV></p>
+                    <img src="./assets/img/uv.svg">
+                </td>
+                <td>
+                    <p data-dayClouds></p>
+                    <img src="./assets/img/clouds.svg">
+                </td>
+            </tr>
+        </tbody>
+    `;
+
+    //Al igual que en renderWeather, daremos los valores correctos en el textContent
+    extraData.querySelector("[data-dayTemp]").textContent = `${hour.temp_c}`;
+    extraData.querySelector("[data-dayFeelsLike]").textContent = `${hour.feelslike_c}`;
+    extraData.querySelector("[data-dayPrecipitations]").textContent = `${hour.chance_of_rain}%`;
+    extraData.querySelector("[data-dayPrecipitationsMM]").textContent = `${hour.precip_mm}`;
+    extraData.querySelector("[data-daySnow]").textContent = `${hour.chance_of_snow}%`;
+    extraData.querySelector("[data-daySnowCM]").textContent = `${hour.snow_cm}`;
+    extraData.querySelector("[data-dayWind]").textContent = `${hour.wind_kph}`;
+    extraData.querySelector("[data-dayHumidity]").textContent = `${hour.humidity}%`;
+    extraData.querySelector("[data-dayUV]").textContent = `${hour.uv}`;
+    extraData.querySelector("[data-dayClouds]").textContent = `${hour.cloud}%`;
+
+    //Adjuntamos extraData en el elemento
+    element.appendChild(extraData);
+}
+
 //Función para renderizar la previsión por horas
 const renderForecast = (forecast) => {
     try {
@@ -128,14 +204,12 @@ const renderForecast = (forecast) => {
                 weatherIcon.src = hour.condition.icon;
                 weatherIcon.alt = hour.condition.text;
 
-                //Creamos la temperatura
-                const weatherTemp = document.createElement("p");
-                weatherTemp.textContent= `${hour.temp_c}°C`;
-
                 //Añadimos a la tarjeta: hora, icono y temperatura
                 weatherCard.appendChild(weatherHour);
                 weatherCard.appendChild(weatherIcon);
-                weatherCard.appendChild(weatherTemp);
+
+                //Creamos en la función un div con los datos extra: temperatura, prob. de lluvia, precipitaciones por mm... y lo adjuntamos a la card
+                weatherExtraData(weatherCard, hour);
 
                 //Añadimos la nueva tarjeta a la que creamos para guardar las horas
                 dayHours.appendChild(weatherCard);
@@ -148,7 +222,7 @@ const renderForecast = (forecast) => {
             //Añadimos el día al "div" creado para almacenar los días 
             forecastCards.appendChild(forecastDay);
         };
-
+        dragg(forecastCards);
         return forecastCards;
     } catch (error) {
         console.log(error);

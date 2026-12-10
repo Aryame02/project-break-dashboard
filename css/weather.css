@@ -99,22 +99,59 @@
     display: flex;
     overflow-x: auto;
     overflow-y: hidden;
+    cursor: grab;
+    touch-action: pan-y; /* Permite que se desplace la página con el dedo */
+}
+
+.weather-forecast-days.dragging {
+    cursor: grabbing;
 }
 
 .forecast-day {
     display: flex;
+    user-select: none; /* Quiero que se pueda arrastrar sin seleccionar nada*/
 }
 
 .forecast-card {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-s);
+    margin: var(--spacing-xs);
     padding: var(--spacing-s);
     align-items: center;
     justify-content: center;
+    background-color: var(--background-color);
+    border-radius: var(--border-radius);
 }
 
 .forecast-card img {
-    height: 50px;
+    height: 70px;
+    width: auto;
+}
+
+.weather-extra-data {
+    width: 100%;
+}
+
+.weather-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--font-size-s);
+    gap: var(--spacing-s);
+    width: 100%;
+}
+
+.weather-row > td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--font-size-s);
+    flex: 1 1 0;
+    gap: var(--spacing-xs);
+}
+
+.weather-row img {
+    height: 20px;
     width: auto;
 }
