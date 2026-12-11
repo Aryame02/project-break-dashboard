@@ -36,6 +36,70 @@ body {
     display: none !important;
 }
 
+header {
+    display: flex;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+}
+
+.main-menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-xs) var(--spacing-xs);
+    background-color: var(--background-color);
+    gap: var(--spacing-l);
+    width: fit-content;
+    border-radius: var(--border-radius);
+}
+
+.main-menu a {
+    display: inline-flex;
+    color: var(--background-color-text);
+    padding: var(--spacing-xs);
+    border-radius: 50%;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.main-menu a:hover {
+    color: var(--color-accent);
+    background-color: rgba(96, 205, 255, 0.3);
+}
+
+.main-menu a.active {
+    color: var(--color-accent);
+}
+
+.menu-icon {
+    display: block;
+    height: 30px;
+    width: 30px;
+    background-color: currentColor;
+    -webkit-mask: var(--menu-icon) center / contain no-repeat;
+    mask: var(--menu-icon) center / contain no-repeat;
+}
+
+.menu-icon--home {
+    --menu-icon: url("../assets/img/menu-home.svg");
+}
+
+.menu-icon--clock {
+    --menu-icon: url("../assets/img/menu-clock.svg");
+}
+
+.menu-icon--weather {
+    --menu-icon: url("../assets/img/menu-weather.svg");
+}
+
+.menu-icon--password {
+    --menu-icon: url("../assets/img/menu-password.svg");
+}
+
+.menu-icon--links {
+    --menu-icon: url("../assets/img/menu-links.svg");
+}
+
 section {
     margin: var(--spacing-m);
     border-radius: var(--border-radius);

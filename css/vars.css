@@ -4,6 +4,9 @@
     --background-color: rgba(1, 1, 1, 0.6);
     --background-color-text: white;
 
+    /* Color de acento */
+    --color-accent: #60cdff;
+
     /* Color de la scrollbar */
     --scrollbar-color: #808080;
 

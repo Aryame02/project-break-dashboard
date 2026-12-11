@@ -364,11 +364,16 @@ const getWeather = async () => {
         const hour = new Date().getHours();
         const day = new Date().getDate();
         const hourDiv = document.querySelector(`#day${String(day).padStart(2, "0")}-${String(hour).padStart(2, "0")}`);
-        hourDiv.scrollIntoView({
-            behavior: "smooth", //Animación suave para llegar al elemento
-            block: "nearest", //Evitamos el scroll vertical a la hora de llegar al elemento
-            inline: "start" //El elemento se pondrá el primero
-        });
+        const forecastScroller = weatherWidget.querySelector(".weather-forecast-days");
+        if (hourDiv && forecastScroller) {
+            //Calculamos el offset izquierdo para saber cuánto tenemos que scrollear
+            const leftOffset = hourDiv.getBoundingClientRect().left - forecastScroller.getBoundingClientRect().left;
+            //Hacemos scroll en el contenedor de los días hasta llegar al que nos interesa, calculado antes
+            forecastScroller.scrollTo({
+                left: forecastScroller.scrollLeft + leftOffset,
+                behavior: "smooth" //Animación suave para llegar al elemento
+            });
+        }
     } catch (error) {
         console.log(error);
         errorDiv?.classList.remove("hidden");

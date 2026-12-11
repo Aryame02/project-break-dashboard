@@ -20,6 +20,8 @@
 .weather-widget {
     color: var(--background-color-text);
     max-width: 600px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
 }
 
 .weather-container {
@@ -229,4 +231,21 @@
     padding: var(--spacing-l);
     font-size: var(--font-size-s);
     text-align: center;
+}
+
+@media (max-width: 480px) {
+    .weather-information {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .current-weather {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .current-weather-info {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 }
